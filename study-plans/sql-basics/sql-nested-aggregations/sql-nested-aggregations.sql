@@ -1,10 +1,10 @@
 -- Returns: avg_daily_orders, avg_daily_revenue, busiest_day_orders.
 WITH daily_orders as
 (
-    SELECT order_date, COUNT(*) as total_orders,SUM(amount) as total_amount
+    SELECT COUNT(*) as total_orders,SUM(amount) as total_amount
     FROM orders GROUP BY order_date
 )
-SELECT ROUND(AVG(daily_orders.total_orders), 2) as avg_daily_orders,
-ROUND(AVG(daily_orders.total_amount), 2) as avg_daily_revenue,
-MAX(daily_orders.total_orders) as busiest_day_orders
+SELECT ROUND(AVG(total_orders), 2) as avg_daily_orders,
+ROUND(AVG(total_amount), 2) as avg_daily_revenue,
+MAX(total_orders) as busiest_day_orders
 FROM daily_orders
