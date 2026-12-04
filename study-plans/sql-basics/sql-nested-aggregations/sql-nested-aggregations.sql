@@ -12,4 +12,6 @@ daily_revenue as
 SELECT ROUND(AVG(daily_orders.total_orders), 2) as avg_daily_orders,
 ROUND(AVG(daily_revenue.total_amount), 2) as avg_daily_revenue,
 MAX(daily_orders.total_orders) as busiest_day_orders
-FROM daily_orders, daily_revenue
+FROM daily_orders
+INNER JOIN daily_revenue
+on daily_orders.order_date=daily_revenue.order_date
