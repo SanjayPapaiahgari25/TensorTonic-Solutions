@@ -3,7 +3,7 @@ SELECT username,
     session_count,
 CASE
     WHEN session_count >= 50 THEN 'Power'
-    WHEN 10<=session_count and session_count<=49 THEN 'Casual'
+    WHEN session_count>=10 THEN 'Casual'
     ELSE 'Dormant'
 END as activity_level,
 CASE
