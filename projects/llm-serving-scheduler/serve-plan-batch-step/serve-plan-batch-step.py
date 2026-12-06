@@ -7,23 +7,23 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
     for running_job in running:
         
         prompt_left = running_job["prompt_left"]
-        id = running_job["id"]
+        rid = running_job["id"]
 
         if prompt_left==0:
-            processed_batch[id] = 1
+            processed_batch[rid] = 1
             token_budget -= 1
         
     for running_job in running:
         
         prompt_left = running_job["prompt_left"]
-        id = running_job["id"]
+        rid = running_job["id"]
 
-        if id in processed_batch:
+        if rid in processed_batch:
             continue
         
         if token_budget > 0:
             min_tokens = min(prompt_left, token_budget)
-            processed_batch[id] = min_tokens
+            processed_batch[rid] = min_tokens
             token_budget -= min_tokens
     
     for waiting_job in waiting:
@@ -33,13 +33,13 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
         
         if token_budget>0:
             prompt_left = waiting_job["prompt_left"]
-            id = waiting_job["id"]
+            rid = waiting_job["id"]
 
             if prompt_left <= token_budget:
-                processed_batch[id] = prompt_left
+                processed_batch[rid] = prompt_left
                 token_budget -= prompt_left
             elif chunked and prompt_left > token_budget:
-                processed_batch[id] = token_budget
+                processed_batch[rid] = token_budget
                 token_budget = 0
             else:
                 break
