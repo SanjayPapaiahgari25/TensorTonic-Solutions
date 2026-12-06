@@ -10,12 +10,11 @@ def kv_cache_capacity(num_layers: int, num_kv_heads: int, head_dim: int, bytes_p
     reserved_fit = min(memory_bytes//(b*max_seq_len), len(request_lengths))
     paged_fit_requests = [-(-n//block_size)*block_size for n in request_lengths]
     paged_fit = 0
-    used_tokens = 0
-    max_tokens = memory_bytes/b
+    used_bytes = 0
     for request in paged_fit_requests:
-        if used_tokens + (request * b) <= memory_bytes:
+        if used_bytes + (request * b) <= memory_bytes:
             paged_fit += 1
-            used_tokens += (request * b)
+            used_bytes += (request * b)
         else:
             break
     return {"bytes_per_token": b, "reserved_fit": reserved_fit, "paged_fit": paged_fit}
