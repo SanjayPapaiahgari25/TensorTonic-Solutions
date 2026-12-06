@@ -1,7 +1,6 @@
 import math
 
 def get_pth_percentile(metric_list: list, p: int, m: int) -> float:
-    metric_list.sort()
     return metric_list[max(1, math.ceil((p*m)/100))-1]
 
 def get_tbt_list(token_ms: list, n: int) -> list:
@@ -19,7 +18,7 @@ def serving_metrics(requests: list[dict]) -> dict:
     tbt_list = []
     e2e_list = []
     throughput_tok_s = None
-    request_count = 0
+    token_count = 0
     
     min_arrival_ms = float('inf')
     max_token_ms = -float('inf')
@@ -29,7 +28,7 @@ def serving_metrics(requests: list[dict]) -> dict:
         last_token_ms = request["token_ms"][-1]
         arrival_ms = request["arrival_ms"]
         n = len(request["token_ms"])
-        request_count += n
+        token_count += n
         ttft = first_token_ms - arrival_ms
         ttft_list.append(ttft)
         e2e = last_token_ms - arrival_ms
@@ -45,6 +44,7 @@ def serving_metrics(requests: list[dict]) -> dict:
         tbt_list.extend(tbt)
     
     ttft_m = len(ttft_list)
+    ttft_list.sort()
     ttft_p50 = get_pth_percentile(ttft_list,50, ttft_m)
     ttft_p99 = get_pth_percentile(ttft_list,99, ttft_m)
 
@@ -52,18 +52,20 @@ def serving_metrics(requests: list[dict]) -> dict:
     tpot_p50 = None
     
     if tpot_m >= 1:
+        tpot_list.sort()
         tpot_p50 = get_pth_percentile(tpot_list,50, tpot_m)
 
     tbt_p99 = None
     tbt_m = len(tbt_list)
     if tbt_m >= 1:
+        tbt_list.sort()
         tbt_p99 = get_pth_percentile(tbt_list,99, tbt_m)
 
     e2e_m = len(e2e_list)
-    e2e_p50 = get_pth_percentile(e2e_list,50, e2e_m)
+    e2e_list.sort()
     e2e_p99 = get_pth_percentile(e2e_list,99, e2e_m)
 
-    throughput_tok_s = (request_count*1000)/(max_token_ms - min_arrival_ms)
+    throughput_tok_s = (token_count*1000)/(max_token_ms - min_arrival_ms)
     return {
         "ttft_p50": ttft_p50, 
         "ttft_p99": ttft_p99, 
