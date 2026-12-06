@@ -5,9 +5,7 @@ def get_pth_percentile(metric_list: list, p: int) -> float:
     return float(metric_list[max(1, math.ceil((p*m)/100))-1])
 
 def get_tbt_list(token_ms: list) -> list:
-    tbt = []
-    for i,j in zip(token_ms[:-1], token_ms[1:]):
-        tbt.append(j-i)
+    tbt = [j-i for i,j in zip(token_ms, token_ms[1:])]
     return tbt
 
 def serving_metrics(requests: list[dict]) -> dict:
