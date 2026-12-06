@@ -6,9 +6,6 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
     
     for running_job in running:
         
-        if len(processed_batch)==max_batch:
-            break
-        
         prompt_left = running_job["prompt_left"]
         id = running_job["id"]
 
@@ -18,9 +15,6 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
         
     for running_job in running:
         
-        if len(processed_batch)==max_batch:
-            break
-
         prompt_left = running_job["prompt_left"]
         id = running_job["id"]
 
@@ -28,14 +22,9 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
             continue
         
         if token_budget > 0:
-            if not chunked:
-                if prompt_left <= token_budget:
-                    processed_batch[id] = prompt_left
-                    token_budget -= prompt_left
-            else:
-                min_tokens = min(prompt_left, token_budget)
-                processed_batch[id] = min_tokens
-                token_budget -= min_tokens
+            min_tokens = min(prompt_left, token_budget)
+            processed_batch[id] = min_tokens
+            token_budget -= min_tokens
     
     for waiting_job in waiting:
         
@@ -54,20 +43,6 @@ def plan_step(running: list[dict], waiting: list[dict], max_batch: int, token_bu
                 token_budget = 0
             else:
                 break
-            # if not chunked:
-            #     if prompt_left <= token_budget:
-            #         processed_batch[id] = prompt_left
-            #         token_budget -= prompt_left
-            #     else:
-            #         break
-            # else:
-            #     if prompt_left <= token_budget:
-            #         processed_batch[id] = prompt_left
-            #         token_budget -= prompt_left
-                
-            #     else:
-            #         processed_batch[id] = token_budget
-            #         token_budget = 0
 
     return processed_batch
                 
