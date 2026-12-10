@@ -5,6 +5,7 @@ class SimpleTokenizer:
         self.unk_token = "<UNK>"
         self.bos_token = "<BOS>"
         self.eos_token = "<EOS>"
+        self.unk_id = 1
         self.word_to_id = {
             self.pad_token: 0,
             self.unk_token: 1,
@@ -24,7 +25,7 @@ class SimpleTokenizer:
         Builds the vocabulary in place.
         """
         for text in texts:
-            tokens = text.split()
+            tokens = text.lower().split()
             self.vocab.update(tokens)
         self.vocab_list = sorted(self.vocab)
         for token in self.vocab_list:
@@ -36,12 +37,12 @@ class SimpleTokenizer:
         """
         Returns token IDs for the input text.
         """
-        tokens = text.split()
-        return [self.word_to_id[token.lower()] if token.lower() in self.word_to_id else self.word_to_id[self.unk_token] for token in tokens]
+        tokens = text.lower().split()
+        return [self.word_to_id.get(token,self.unk_id) for token in tokens]
 
     def decode(self, ids: list[int]) -> str:
         """
         Returns the decoded, space-separated text.
         """
-        return " ".join([self.id_to_word[id]  if id in  self.id_to_word else self.id_to_word[self.word_to_id[self.unk_token]] for id in ids])
+        return " ".join(self.id_to_word.get(id, self.unk_token) for id in ids)
             
