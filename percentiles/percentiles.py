@@ -13,9 +13,8 @@ def percentiles(x: list, q: list) -> np.ndarray:
     for quantile in q:
         r = (quantile/100)*(n-1)
         l = int(np.floor(r))
-        u = int(np.ceil(r))
         w = r - l
-        p_q = (1 - w)*x[l] + (w*x[u])
+        p_q = (1 - w)*x[l] + (w*x[int(np.ceil(r))])
         percentile_list.append(p_q)
 
     return np.asarray(percentile_list)
