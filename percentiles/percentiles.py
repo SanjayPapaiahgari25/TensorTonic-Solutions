@@ -5,7 +5,7 @@ def percentiles(x: list, q: list) -> np.ndarray:
     Returns a NumPy array of percentiles.
     """
     # Write code here
-    x = np.array(sorted(x))
+    x = np.asarray(sorted(x))
     n = x.shape[0]
 
     percentile_list = []
