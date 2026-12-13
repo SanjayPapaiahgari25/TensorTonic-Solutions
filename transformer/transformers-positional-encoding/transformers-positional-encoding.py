@@ -8,7 +8,7 @@ def positional_encoding(seq_length: int, d_model: int) -> torch.Tensor:
     indices = torch.arange(d_model//2)
     pos_encodings = torch.zeros((seq_length,d_model))
         
-    pos_embedding = positions/(10000**((2*indices)/d_model))
+    pos_embedding = positions*torch.exp(-2*indices*torch.log(torch.tensor(10000))/d_model)
         
     pos_encodings[:,0::2] = torch.sin(pos_embedding)
     pos_encodings[:,1::2] = torch.cos(pos_embedding)
