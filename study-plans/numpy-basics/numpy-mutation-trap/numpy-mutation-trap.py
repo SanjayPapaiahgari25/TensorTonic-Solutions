@@ -7,18 +7,10 @@ def original_and_clipped(data: list, row_idx: int, lo: float, hi: float) -> np.n
     data = np.asarray(data)
 
     row = data[row_idx]
-    rows = []
-    clipped_row = []
-    rows.append(row)
-    
-    for d in row:
-        if d>=lo and d<=hi:
-            clipped_row.append(d)
-        elif d < lo:
-            clipped_row.append(lo)
-        else:
-            clipped_row.append(hi)
+    clipped_row = np.clip(row, lo, hi)
+    rows = [row, clipped_row]
+    # rows.append(row)
             
-    rows.append(clipped_row)
+    # rows.append(clipped_row)
 
     return rows
