@@ -8,9 +8,5 @@ def original_and_clipped(data: list, row_idx: int, lo: float, hi: float) -> np.n
 
     row = data[row_idx]
     clipped_row = np.clip(row, lo, hi)
-    rows = [row, clipped_row]
-    # rows.append(row)
-            
-    # rows.append(clipped_row)
 
-    return rows
+    return np.array([row, clipped_row], dtype=np.float64)
