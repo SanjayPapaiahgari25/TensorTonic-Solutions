@@ -7,29 +7,35 @@ def row_summary(data: list, threshold: float) -> np.ndarray:
     data = np.asarray(data)
 
     # greater_than_mask = np.where(data > threshold, 1.0, 0.0)
-    filtered_data = [np.where(data > threshold, 1.0, 0.0)]
-    
-    any_row_filter = np.any(data > threshold, axis=1)
-    all_row_filter = np.all(data > threshold, axis=1)
-    
-    any_row_filtered_data = []
-    
-    for i, row in enumerate(any_row_filter):
-        if row == False:
-            any_row_filtered_data.append([0 for _ in data[i]])
-        else:
-            any_row_filtered_data.append(data[i])
 
-    all_row_filtered_data = []
+    threshold_check = data > threshold
+    mask_row = np.where(threshold_check, 1.0, 0.0)
+    any_row = np.where(np.any(threshold_check, axis=1, keepdims=True), data, 0)
+    all_row = np.where(np.all(threshold_check, axis=1, keepdims=True), data, 0)
+                       
     
-    for i, row in enumerate(all_row_filter):
-        if row == False:
-            all_row_filtered_data.append([0 for _ in data[i]])
-        else:
-            all_row_filtered_data.append(data[i])
+    # any_row_filtered_data = []
+    
+    # for i, row in enumerate(any_row_filter):
+    #     if row == False:
+    #         any_row_filtered_data.append([0 for _ in data[i]])
+    #     else:
+    #         any_row_filtered_data.append(data[i])
+
+    # all_row_filtered_data = []
+    
+    # for i, row in enumerate(all_row_filter):
+    #     if row == False:
+    #         all_row_filtered_data.append([0 for _ in data[i]])
+    #     else:
+    #         all_row_filtered_data.append(data[i])
             
-    # print(any_row_filter)
-    filtered_data.append(any_row_filtered_data)
-    filtered_data.append(all_row_filtered_data)
-    return np.array(filtered_data)
+    # filtered_data.append(any_row_filtered_data)
+    # filtered_data.append(all_row_filtered_data)
+    # print(any_row)
+    # print(all_row)
+    # print(mask_row)
+    # print(np.stack((mask_row, any_row, all_row), axis=0))
+    
+    return np.stack((mask_row, any_row, all_row), axis=0, dtype=np.float64)
     
